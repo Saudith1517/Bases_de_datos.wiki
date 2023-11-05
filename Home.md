@@ -1,6 +1,8 @@
+# Cuaderno PL/SQL
+
 ## **EJERCICIOS PRIMER CICLO (1-30):**
 
-1. **Consultas Básicas:**
+### 1. **Consultas Básicas:**
 
 - Mostrar todos los clientes en la tabla "Cliente".
 >  SELECT * FROM ClientePLSQL;
@@ -27,7 +29,7 @@
 
 ![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/36b8ca48-b0f5-442c-a32f-ed06bd5f6963)
 
-2. **Filtros y Ordenamiento:**
+### 2. **Filtros y Ordenamiento:**
 
 - Mostrar los clientes que se llaman "Juan".
 > SELECT * FROM ClientePLSQL WHERE NOMBRE LIKE 'Juan%'; 
@@ -54,7 +56,7 @@
 
 ![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/1c6fd302-423b-4f85-939d-46c2f453b441)
 
-3. **Join y Relaciones:**
+### 3. **Join y Relaciones:**
 
 - Mostrar los alquileres con los nombres de los clientes y las marcas de los autos.
 >  SELECT c.nombre, a.marca FROM ClientePLSQL c INNER JOIN AlquilerPLSQL al ON c.id_cliente = al.id_cliente INNER JOIN AutoPLSQL a ON al.id_auto = a.id_auto;
@@ -81,7 +83,7 @@
 
 ![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/a8281dd6-db65-455b-a2eb-57ad6a5c7caa)
 
-4. **Agregación y Agrupamiento:**
+### 4. **Agregación y Agrupamiento:**
 
 - Contar cuántos autos hay de cada marca en la tabla "Auto".
 > SELECT marca, COUNT( * ) AS cantidad FROM AutoPLSQL GROUP BY marca; 
@@ -108,7 +110,7 @@
 
 ![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/ac0108c8-437d-4510-93b6-040e3a073cda)
 
-5. **Subconsultas:**
+### 5. **Subconsultas:**
 
 - Mostrar los clientes que han realizado al menos una reserva.
 > SELECT c.id_cliente, c.nombre FROM ClientePLSQL c WHERE EXISTS ( SELECT 1 FROM ReservaPLSQL r WHERE c.id_cliente = r.id_cliente );
@@ -133,7 +135,7 @@
 
 ![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/58c00cac-2cc6-458b-9c15-72c8e4c7e86e)
 
-6. **Actualizaciones y Eliminaciones:**
+### 6. **Actualizaciones y Eliminaciones:**
 
 - Actualizar la dirección de un cliente específico.
 > UPDATE ClientePLSQL SET direccion = 'Calle 22 sur #315-17' WHERE id_cliente = '643';
@@ -206,7 +208,7 @@
 - SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%' AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; 
 - SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000 AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';
 
-EJERCICIOS TERCER CICLO (81-90):
+## **EJERCICIOS TERCER CICLO (81-90):**
 
 - CREATE VIEW vista_clientes_alquilados_sucursal AS SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN SucursalPLSQL s ON a.id_sucursal = s.id_sucursal WHERE s.nombre = 'Sucursal Central'; 
 - CREATE VIEW vista_autos_alquilados_cliente_fecha AS SELECT a.marca, a.modelo FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_cliente = 1 AND al.fecha_inicio = '2023-09-27'; 
@@ -217,7 +219,7 @@ EJERCICIOS TERCER CICLO (81-90):
 - CREATE VIEW vista_alquileres_mas_caros AS SELECT * FROM AlquilerPLSQL ORDER BY precio DESC; 
 - CREATE VIEW vista_alquileres_mas_baratos AS SELECT * FROM AlquilerPLSQL ORDER BY precio ASC;
 
-EJERCICIOS TERCER CICLO (91-100):
+## **EJERCICIOS CUARTO CICLO (91-100):**
 
 - CREATE TRIGGER trg_insert_auto
 BEFORE INSERT ON AutoPLSQL
