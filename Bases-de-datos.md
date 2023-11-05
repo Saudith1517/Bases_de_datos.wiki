@@ -169,31 +169,93 @@
 ![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/47fcc34f-99ca-496d-869a-5e8645cf719a)
 
 - SELECT * FROM AutoPLSQL; 
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/c9b0961c-b3fb-4ad1-b824-3a96a5ff9222)
+
 - SELECT * FROM AlquilerPLSQL; 
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/321e2f59-0755-4817-9448-e78aeeb3a888)
+
 - SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente; 
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/8ba46e8f-c3d0-40ab-b314-17efdaea5e32)
+
 - SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto; 
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/64a00aee-5533-4464-a5ed-461f08863c48)
+
 - SELECT * FROM AlquilerPLSQL WHERE id_cliente = 1; 
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/3e78c28c-4968-46ce-829c-21d88a0cac47)
+
 - SELECT * FROM AlquilerPLSQL WHERE id_auto = 1; 
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/82f59a96-36d8-460a-9e13-5eb0993b5347)
+
 - SELECT * FROM AlquilerPLSQL WHERE id_sucursal = 1; 
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/3c761545-c040-4751-b968-ad0cd0f6db68)
+
 - SELECT * FROM AlquilerPLSQL WHERE fecha_inicio = '2023-09-27'; 
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/f7bedf2f-2e83-4fed-9679-2904f7efb16c)
+
 - SELECT COUNT( * ) FROM AlquilerPLSQL;
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/2d4b74d2-a3ca-45ed-b1cb-bcf8e143faa1)
+
 - SELECT c.nombre FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN SucursalPLSQL s ON a.id_sucursal = s.id_sucursal WHERE s.nombre = 'Sucursal Central';
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/2ecb8566-a421-4f10-a8db-c608b228f3f9)
+
 - SELECT a.marca, a.modelo FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_cliente = 1 AND al.fecha_inicio = '2023-09-27';
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/a158355b-66c3-437a-a67e-c31bf7fce28c)
+
 - SELECT * FROM AlquilerPLSQL WHERE fecha_fin - fecha_inicio > 7;
-- SELECT c.nombre, COUNT( * ) AS numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1;
-- SELECT a.marca, a.modelo, COUNT( * ) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1;
-- SELECT s.nombre, COUNT( * ) AS numero_alquileres FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1;
-- SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT( * ) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;
-- SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT( * ) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/68ce239d-44a8-411a-b57d-fe4f2b9a9e45)
+
+- SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1;
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/78e01fda-4793-4cbd-a48e-7f91fbf90fdb)
+
+- SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1;
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/4ffef74c-607a-476e-87b9-9341142c8e76)
+
+- SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1;
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/94c4a989-b7e7-48ef-8b1c-554e3f876a0b)
+
+- SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/388234c6-bf72-43dd-8459-402ed7af9833)
+
+- SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;
+
+
 - SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1;
 - SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1;
 - SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%'; 
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/d1a699b9-bc92-4438-8b5c-31a8bb80193e)
+
 - SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000; 
 - SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; 
 - SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente WHERE c.direccion LIKE '%Bogotá%'; 
 - SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_reserva = 1; 
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/3b9e48aa-12ec-451e-9cb6-adc837820ca4)
+
 - SELECT * FROM AlquilerPLSQL WHERE id_cliente IN (1, 2, 3); 
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/0334da22-0049-44af-bb37-9ccc5fc93825)
+
 - SELECT * FROM AlquilerPLSQL WHERE id_auto IN (1, 2, 3); 
+
+![image](https://github.com/Saudith1517/Bases_de_datos/assets/98557865/001d56ae-3645-493e-a4d0-b127939011e4)
+
 - SELECT * FROM AlquilerPLSQL WHERE id_sucursal IN (1, 2, 3); 
 - SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_cliente IN (1, 2, 3); 
 - SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_auto IN (1, 2, 3); 
